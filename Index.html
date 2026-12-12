@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Phitsanulok Smart Talk V3.7.2</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{--wine:#9e1b1e;--deep:#681118;--ink:#222532;--muted:#687080;--line:#e7e4e7;--bg:#f7f5f5;--blue:#205a89}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,select,textarea{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bf7d37;outline-offset:2px}header{background:linear-gradient(125deg,var(--deep),var(--wine));color:white;padding:25px 20px 42px}header .wrap{display:flex;gap:14px;align-items:center}.wrap,main{max-width:880px;margin:auto}.logo{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:#ffffff25;font-size:30px}h1{font-size:clamp(24px,5vw,34px);margin:0;line-height:1.15;letter-spacing:-.6px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:#ffd9d9}.station{font-size:13px;margin-top:5px;color:#f9dedf}main{padding:0 16px 30px;margin-top:-22px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 5px 18px #30101008}.label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;display:block;margin-bottom:6px}select{width:100%;padding:13px;border:1px solid #d9d8df;border-radius:12px;background:white;color:var(--ink);font-weight:600}.tabs{display:flex;background:#eee9e9;padding:5px;border-radius:13px;gap:4px;margin:16px 0}.tabs button{flex:1;background:transparent;color:#6b6265;border-radius:10px;padding:11px 6px;font-weight:700}.tabs button.active{background:white;color:var(--wine);box-shadow:0 2px 6px #0001}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.speaker{border-radius:15px;color:white;padding:18px 5px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;line-height:1.3}.speaker small{font-weight:400;opacity:.92;font-size:12px;text-align:center}.speaker .mic{font-size:25px}.staff{background:var(--wine)}.guest{background:var(--blue)}.direction{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 5px}textarea{width:100%;min-height:112px;border:1px solid #d9d8df;border-radius:12px;padding:12px;resize:vertical;color:var(--ink);background:#fff}.btn{border-radius:11px;padding:12px 15px;background:#f2eeee;color:var(--ink);font-weight:650;min-height:44px}.btn.primary{background:var(--wine);color:white}.btn.outline{background:white;border:1px solid var(--line)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.actions .primary{flex:1}.hint{font-size:12px;color:var(--muted);margin:8px 0 0}.source{white-space:pre-wrap;color:#555d69;font-size:15px;overflow-wrap:anywhere}.translation{font-size:clamp(23px,4.8vw,34px);font-weight:680;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px}.rule{height:1px;background:var(--line);margin:13px 0}.warning{padding:12px;background:#fff2d8;color:#805109;border-radius:10px;font-size:14px;margin:10px 0}.status{padding:12px;background:#eaf2fa;color:#174c77;border-radius:10px;margin-top:12px;font-size:14px}.status.error{background:#fff0ef;color:#a21c1e}.phrase{display:block;width:100%;text-align:left;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0;color:var(--ink);font-weight:600}.phrase:hover{border-color:var(--wine)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{background:#f4eeee;border-radius:20px;padding:8px 13px;color:#6b4144;font-size:13px}.chip.active{background:var(--wine);color:white}.spinner{width:42px;height:42px;border:4px solid #ead6d8;border-top-color:var(--wine);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 15px}@keyframes spin{to{transform:rotate(360deg)}}.overlay{position:fixed;inset:0;z-index:20;background:#21141c88;display:grid;place-items:center;padding:20px}.modal{background:white;border-radius:20px;padding:28px;max-width:340px;width:100%;text-align:center}.fullscreen{position:fixed;inset:0;background:white;z-index:21;padding:25px;display:flex;flex-direction:column;overflow:auto}.fullscreen .translation{font-size:clamp(32px,8vw,66px);margin:auto 0}.fullscreen .actions{margin-top:auto}.footer{text-align:center;color:#77717a;font-size:12px;margin:20px 0}.notice{font-size:12px;color:#77717a;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}[hidden]{display:none!important}@media(max-width:400px){.panel{padding:14px}.speaker{font-size:14px}.actions .btn{padding:10px}.wrap{gap:10px}}
+.unit{min-height:78px;border:2px solid transparent}.unit[aria-pressed="true"]{border-color:var(--wine);color:var(--wine);background:white}.unit:disabled{opacity:.6}input{font:inherit;min-width:0;width:100px;padding:8px;border:1px solid var(--line);border-radius:9px}.dual{position:fixed;inset:0;z-index:19;display:grid;grid-template-rows:1fr auto 1fr;background:#f7f5f5;overflow:auto}.dualHalf{padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;text-align:center}.dualGuest{transform:rotate(180deg);background:#eaf2fa}.dualStaff{background:#f7e9ea}.dualText{font-size:clamp(20px,5vw,34px);font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}.dual .speaker{width:min(250px,90%);min-height:75px}.dualBar{display:flex;justify-content:center;gap:8px;padding:8px;background:white}.dual .hint{font-size:12px}</style><style>#soundSetup{z-index:30}.soundCard{max-height:90vh;overflow:auto}.soundIcon{display:grid;place-items:center;margin:0 auto 12px;width:64px;height:64px;border-radius:50%;background:var(--wine);color:white;font-size:30px}.soundCard h2{margin:0;font-size:22px}.soundSteps{text-align:left;background:#f7f5f5;padding:12px;border-radius:12px;margin:14px 0}.soundCard .btn{width:100%;margin-top:8px}.soundReminder{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0 0}.dualBar .soundReminder{width:100%;text-align:center;margin:0}.soundOpen{font-size:13px;padding:7px 10px;min-height:36px}</style></head><body><header><div class="wrap"><div class="logo" id="unitIcon" aria-hidden="true">💬</div><div><div class="eyebrow">AI MULTILINGUAL SERVICE ASSISTANT</div><h1>Phitsanulok Smart Talk</h1><div class="station" id="unitName">พัฒนาโดยสถานีรถไฟพิษณุโลก</div></div></div></header><main>
+<section class="panel" id="unitPanel"><div class="label">หน่วยงานที่ให้บริการ / Service location</div><div class="twocol"><button class="btn unit" id="railUnit" aria-pressed="false">🚆<br>สถานีรถไฟ</button><button class="btn unit" id="airUnit" aria-pressed="false">✈️<br>ท่าอากาศยาน</button></div><p class="hint">เลือกหน่วยงานเพื่อใช้คำศัพท์และประโยคเฉพาะทาง</p></section><div id="service" hidden><section class="panel"><label class="label" for="lang">ภาษาของผู้โดยสาร / Passenger language</label><select id="lang"></select><div class="actions"><label for="speed">ความเร็วเสียง</label><select id="speed" style="width:auto;flex:1"><option value="0.75">ช้า</option><option value="0.9" selected>ปกติ</option><option value="1.1">เร็ว</option></select><button type="button" class="btn outline soundOpen" id="soundOpen">🔊 ตั้งค่าเสียง</button><button class="btn outline" id="dualOpen">↕ หันจอสองฝั่ง</button></div><div class="tabs"><button id="autoTab" class="active" aria-pressed="true">🎙 ตรวจจับภาษา</button><button id="talkTab" aria-pressed="false">พูดแปลสด</button><button id="quickTab" aria-pressed="false">ประโยคด่วน</button></div>
+<div id="auto"><div style="text-align:center;padding:14px 0"><div class="label">SMART CONVERSATION · ตรวจจับภาษาอัตโนมัติ</div><p id="pair" style="font-weight:700"></p><button id="autoMic" class="speaker staff" style="border-radius:50%;width:112px;height:112px;margin:12px auto;font-size:36px" aria-label="กดเพื่อพูด">🎙</button><strong id="micLabel">กดเพื่อพูด / Tap to speak</strong><p class="hint">กดครั้งแรกเพื่อเริ่มพูด · กดอีกครั้งเพื่อหยุดและแปล (สูงสุด 50 วินาที)</p></div><label class="label" for="autoText">พิมพ์แทนเสียง / Type instead</label><textarea id="autoText" maxlength="700" placeholder="ไทย หรือภาษาของผู้โดยสาร"></textarea><div class="actions"><button id="autoTranslate" class="btn primary">แปลอัตโนมัติ</button><button id="newSession" class="btn outline">สนทนาใหม่</button></div><p class="hint">เสียงและข้อความจะถูกส่งให้ Gemini ประมวลผล ไม่จัดเก็บในชีต · ปิดโหมดปิดเสียงและเพิ่มเสียงอุปกรณ์</p></div><div id="talk" hidden><div class="twocol"><button class="speaker staff" id="staffMic"><span class="mic">🎙</span>พนักงานพูด<small>ภาษาไทย</small></button><button class="speaker guest" id="guestMic"><span class="mic">🎙</span><span id="guestLabel">Passenger</span><small id="guestHint">Tap to speak</small></button></div><label class="direction" for="direction">ทิศทางการแปล / Translation direction</label><select id="direction"></select><label class="label" for="source" style="margin-top:12px">ข้อความต้นฉบับ / Original text</label><textarea id="source" maxlength="700" placeholder="พิมพ์ข้อความหรือใช้ปุ่มไมโครโฟนบนแป้นพิมพ์"></textarea><div class="actions"><button class="btn primary" id="translate">✨ แปลภาษา / Translate</button><button class="btn outline" id="clear">ล้าง</button></div><p class="hint">ตรวจสอบข้อความที่ถอดจากเสียงก่อนกดแปล หากไมค์ในเว็บใช้ไม่ได้ ให้แตะช่องพิมพ์แล้วใช้ไมค์บนแป้นพิมพ์มือถือ (ถ้ามี)</p></div>
+<div id="quick" hidden><div class="label">เลือกหมวดหมู่ / Quick phrases</div><div id="chips" class="chips"></div><div id="phrases"></div><p class="hint">คำแปลเตรียมไว้ล่วงหน้า ไม่เรียก AI · โปรดตรวจสอบข้อเท็จจริงก่อนใช้</p></div><section id="fastPanel" hidden><div class="rule"></div><strong>⚡ แตะปุ๊บ พูดปั๊บ</strong><div id="fast" class="twocol" style="margin-top:10px"></div><div class="actions"><label for="fare">ค่าโดยสาร (บาท)</label><input id="fare" type="number" min="0" max="999999" step="0.01" placeholder="150"><button class="btn outline" id="fareSpeak">🔊 พูด</button></div><div class="actions"><label for="dep">เวลาออก</label><input id="dep" type="time" value="14:30"><button class="btn outline" id="depSpeak">🔊 พูด</button></div><p class="hint">ประโยคด่วนไม่เรียก Gemini · ตรวจสอบข้อมูลก่อนแจ้งผู้โดยสาร</p></section><div id="status" class="status" role="status" aria-live="polite" hidden></div><div class="notice">หลีกเลี่ยงชื่อบุคคล เลขหนังสือเดินทาง เบอร์โทร และข้อมูลส่วนบุคคล · ข้อความ AI ถูกส่งไปยังผู้ให้บริการแปล · Do not enter personal data.</div></section>
+<section class="panel" id="result" hidden><span class="label" id="sourceLabel">ข้อความต้นฉบับ</span><div class="source" id="original"></div><div class="rule"></div><span class="label" id="targetLabel">คำแปล</span><div class="translation" id="output" dir="auto"></div><div class="warning" id="warning" hidden>⚠️ คำแปลอาจคลาดเคลื่อนหรือมีตัวเลขไม่ตรง กรุณาตรวจสอบหรือแยกประโยคแล้วแปลใหม่ก่อนนำไปใช้</div><div class="actions"><button class="btn primary" id="speak">🔊 อ่านออกเสียง</button><button class="btn outline" id="copy">คัดลอก</button><button class="btn outline" id="expand">⛶ ขยายข้อความ</button></div><p class="soundReminder">🔊 ไม่ได้ยินเสียง? ปิดโหมดเงียบ เพิ่มระดับเสียง แล้วกดอ่านออกเสียงอีกครั้ง / Turn off Silent Mode, turn up volume and tap Speak again.</p><div class="hint" id="resultHint"></div></section>
+<details class="panel" id="timingPanel">
+  <summary>สถิติเวลาแปลบนเครื่องนี้</summary>
+  <p class="hint">แสดงผลของหน่วยงานที่เลือกจากล่าสุดไม่เกิน 250 ครั้งรวมทุกหน่วยงาน เก็บเฉพาะเวลาและสถานะในเบราว์เซอร์นี้</p>
+  <div id="timingReport"></div>
+</details></div><div class="footer">Smart Talk AI · GECC Innovation · V3.7.2<br>Developed by Phitsanulok Railway Station</div></main>
+<div class="overlay" id="loading" role="status" aria-live="polite" hidden><div class="modal"><div class="spinner"></div><strong>กำลังแปลภาษา...</strong><div class="hint">Translating your message</div></div></div><div class="fullscreen" id="full" hidden><div class="label" id="fullLabel"></div><div class="translation" id="fullText" dir="auto"></div><div class="warning" id="fullWarning" hidden>Translation needs review / คำแปลต้องตรวจสอบ</div><div class="actions"><button class="btn primary" id="fullSpeak">🔊 Speak</button><p class="soundReminder">ไม่ได้ยินเสียง? ปิดโหมดเงียบ เพิ่มระดับเสียง แล้วกด Speak อีกครั้ง</p><button class="btn outline" id="closeFull">✕ Close</button></div></div>
+<div id="soundSetup" class="overlay" role="dialog" aria-modal="true" aria-labelledby="soundTitle" hidden><div class="modal soundCard"><div class="soundIcon" aria-hidden="true">🔊</div><h2 id="soundTitle">เตรียมพร้อมก่อนใช้งาน</h2><p class="hint">Sound Check · Smart Talk AI</p><p>กรุณาปิดโหมดเงียบและเพิ่มระดับเสียงโทรศัพท์ เพื่อให้ได้ยินคำแปลชัดเจน</p><div class="soundSteps">🔔 ปิดโหมดเงียบ / Silent Mode<br>🔊 เพิ่มระดับเสียง / Volume up</div><button type="button" id="soundTest" class="btn primary">🔊 ทดสอบเสียง / Test sound</button><p id="soundFeedback" class="hint" role="status" aria-live="polite">หากไม่ได้ยินเสียง ให้เปิดเสียงแล้วลองทดสอบอีกครั้ง</p><button type="button" id="soundReady" class="btn outline">พร้อมใช้งาน / Continue</button></div></div><div id="dual" class="dual" hidden><section class="dualHalf dualGuest"><div id="dualGuestText" class="dualText">Passenger</div><button id="dualGuestMic" class="speaker guest">🎙 Speak</button></section><div class="dualBar" style="flex-wrap:wrap"><span id="dualStatus" role="status" style="width:100%;text-align:center;font-size:12px"></span><p class="soundReminder">ไม่ได้ยินเสียง? ปิดโหมดเงียบ เพิ่มเสียง แล้วกดอ่านซ้ำ / Silent Mode off · Volume up · Replay</p><button class="btn outline" id="dualReplay">🔊 อ่านซ้ำ</button><button class="btn outline" id="dualClose">✕ ปิด</button></div><section class="dualHalf dualStaff"><div id="dualStaffText" class="dualText">พนักงาน</div><button id="dualStaffMic" class="speaker staff">🎙 พูดภาษาไทย</button></section></div><script>
+const L={th:{name:'ภาษาไทย',locale:'th-TH',guest:'พนักงาน'},en:{name:'English · อังกฤษ',locale:'en-US',guest:'Passenger'},zh:{name:'中文 · จีน',locale:'zh-CN',guest:'旅客'},ja:{name:'日本語 · ญี่ปุ่น',locale:'ja-JP',guest:'乗客'},ko:{name:'한국어 · เกาหลี',locale:'ko-KR',guest:'승객'},fr:{name:'Français · ฝรั่งเศส',locale:'fr-FR',guest:'Voyageur'},de:{name:'Deutsch · เยอรมัน',locale:'de-DE',guest:'Fahrgast'},ru:{name:'Русский · รัสเซีย',locale:'ru-RU',guest:'Пассажир'}};
+// category, Thai, English, Chinese, Japanese, Korean, French, German, Russian
+const P=[
+['ตั๋ว','กรุณาติดต่อช่องจำหน่ายตั๋ว','Please go to the ticket counter.','请前往售票窗口。','きっぷ売り場へお越しください。','매표소로 가 주세요.','Veuillez vous rendre au guichet.','Bitte gehen Sie zum Fahrkartenschalter.','Пожалуйста, обратитесь в билетную кассу.'],
+['ตั๋ว','ขอดูตั๋วรถไฟของคุณหน่อยครับ/ค่ะ','May I see your train ticket, please?','请出示您的火车票。','乗車券を見せていただけますか。','기차표를 보여 주시겠어요?','Puis-je voir votre billet de train, s’il vous plaît ?','Darf ich bitte Ihre Fahrkarte sehen?','Покажите, пожалуйста, ваш билет на поезд.'],
+['ตั๋ว','คุณต้องการเดินทางไปสถานีไหน','Which station would you like to travel to?','您想去哪个车站？','どの駅まで行きたいですか。','어느 역까지 가시나요?','À quelle gare souhaitez-vous aller ?','Zu welchem Bahnhof möchten Sie fahren?','До какой станции вы хотите поехать?'],
+['ขึ้นรถไฟ','กรุณารอที่ชานชาลา','Please wait on the platform.','请在站台等候。','ホームでお待ちください。','승강장에서 기다려 주세요.','Veuillez patienter sur le quai.','Bitte warten Sie am Bahnsteig.','Пожалуйста, подождите на платформе.'],
+['ขึ้นรถไฟ','กรุณาตรวจสอบหมายเลขขบวนรถและหมายเลขตู้โดยสารบนตั๋ว','Please check the train and coach numbers on your ticket.','请核对车票上的车次和车厢号。','きっぷの列車番号と号車番号をご確認ください。','승차권의 열차 번호와 객차 번호를 확인해 주세요.','Veuillez vérifier le numéro du train et de la voiture sur votre billet.','Bitte prüfen Sie die Zug- und Wagennummer auf Ihrer Fahrkarte.','Проверьте номер поезда и вагона на вашем билете.'],
+['ขึ้นรถไฟ','กรุณารอให้ผู้โดยสารลงจากรถก่อน','Please let passengers get off the train first.','请先让乘客下车。','降りるお客様を先にお通しください。','내리는 승객이 먼저 내리도록 해 주세요.','Veuillez laisser descendre les voyageurs avant de monter.','Bitte lassen Sie die Fahrgäste zuerst aussteigen.','Пожалуйста, сначала пропустите выходящих пассажиров.'],
+['ล่าช้า','รถไฟล่าช้ากว่ากำหนด','The train is running late.','列车晚点了。','列車が遅れています。','열차가 지연되고 있습니다.','Le train est en retard.','Der Zug hat Verspätung.','Поезд задерживается.'],
+['ล่าช้า','กรุณารอฟังประกาศเพิ่มเติม','Please listen for further announcements.','请留意后续广播。','次の案内放送をお待ちください。','추가 안내 방송을 기다려 주세요.','Veuillez rester attentif aux prochaines annonces.','Bitte achten Sie auf weitere Durchsagen.','Пожалуйста, следите за дальнейшими объявлениями.'],
+['ทิศทาง','กรุณาเดินตามผม/ดิฉันมา','Please follow me.','请跟我来。','私についてきてください。','저를 따라오세요.','Veuillez me suivre.','Bitte folgen Sie mir.','Пожалуйста, следуйте за мной.'],
+['ทิศทาง','คุณกำลังมองหาห้องน้ำใช่ไหม','Are you looking for the restroom?','您在找洗手间吗？','お手洗いをお探しですか。','화장실을 찾고 계신가요?','Cherchez-vous les toilettes ?','Suchen Sie die Toilette?','Вы ищете туалет?'],
+['สัมภาระ','กรุณาอย่าทิ้งสัมภาระไว้โดยไม่มีคนดูแล','Please do not leave your luggage unattended.','请勿将行李无人看管地放置。','お荷物から目を離さないでください。','짐을 방치하지 마세요.','Veuillez ne pas laisser vos bagages sans surveillance.','Bitte lassen Sie Ihr Gepäck nicht unbeaufsichtigt.','Не оставляйте багаж без присмотра.'],
+['ความปลอดภัย','กรุณาอยู่หลังเส้นสีเหลือง','Please stay behind the yellow line.','请站在黄色安全线后面。','黄色い線の内側でお待ちください。','노란 안전선 뒤에 있어 주세요.','Veuillez rester derrière la ligne jaune.','Bitte bleiben Sie hinter der gelben Linie.','Пожалуйста, оставайтесь за жёлтой линией.'],
+['ความปลอดภัย','กรุณาอย่าเดินข้ามรางรถไฟ','Please do not cross the railway tracks.','请勿横穿铁路轨道。','線路を横断しないでください。','철길을 건너지 마세요.','Veuillez ne pas traverser les voies ferrées.','Bitte überqueren Sie die Gleise nicht.','Пожалуйста, не переходите железнодорожные пути.'],
+['ฉุกเฉิน','คุณต้องการความช่วยเหลือไหม','Do you need help?','您需要帮助吗？','お手伝いが必要ですか。','도움이 필요하신가요?','Avez-vous besoin d’aide ?','Brauchen Sie Hilfe?','Вам нужна помощь?'],
+['ฉุกเฉิน','กรุณารอที่นี่ ผม/ดิฉันจะไปตามเจ้าหน้าที่มาช่วย','Please wait here. I will get a staff member to help you.','请在这里等候，我会找工作人员来帮助您。','ここでお待ちください。係員を呼んできます。','여기서 기다려 주세요. 도와드릴 직원을 불러오겠습니다.','Veuillez attendre ici. Je vais chercher un agent pour vous aider.','Bitte warten Sie hier. Ich hole einen Mitarbeiter, der Ihnen hilft.','Пожалуйста, подождите здесь. Я позову сотрудника, который вам поможет.']
+];
+const A=[["เช็กอิน", "กรุณาติดต่อเคาน์เตอร์เช็กอินของสายการบิน", "Please go to your airline’s check-in counter.", "请前往您所乘航空公司的值机柜台。", "ご利用の航空会社のチェックインカウンターへお越しください。", "이용하시는 항공사의 체크인 카운터로 가 주세요.", "Veuillez vous rendre au comptoir d’enregistrement de votre compagnie aérienne.", "Bitte gehen Sie zum Check-in-Schalter Ihrer Fluggesellschaft.", "Пожалуйста, обратитесь на стойку регистрации вашей авиакомпании."], ["เช็กอิน", "ขอดูบัตรผ่านขึ้นเครื่องของคุณหน่อยครับ/ค่ะ", "May I see your boarding pass, please?", "请出示您的登机牌。", "搭乗券を見せていただけますか。", "탑승권을 보여 주시겠어요?", "Puis-je voir votre carte d’embarquement, s’il vous plaît ?", "Darf ich bitte Ihre Bordkarte sehen?", "Покажите, пожалуйста, ваш посадочный талон."], ["ขึ้นเครื่อง", "กรุณาตรวจสอบหมายเลขเที่ยวบินและประตูขึ้นเครื่อง", "Please check your flight number and boarding gate.", "请核对您的航班号和登机口。", "便名と搭乗口をご確認ください。", "항공편 번호와 탑승구를 확인해 주세요.", "Veuillez vérifier le numéro de votre vol et votre porte d’embarquement.", "Bitte prüfen Sie Ihre Flugnummer und Ihr Gate.", "Пожалуйста, проверьте номер рейса и выход на посадку."], ["ขึ้นเครื่อง", "กรุณารอฟังประกาศเรียกขึ้นเครื่อง", "Please wait for the boarding announcement.", "请等待登机广播。", "搭乗案内の放送をお待ちください。", "탑승 안내 방송을 기다려 주세요.", "Veuillez attendre l’annonce d’embarquement.", "Bitte warten Sie auf den Aufruf zum Boarding.", "Пожалуйста, дождитесь объявления о посадке."], ["ล่าช้า", "เที่ยวบินล่าช้ากว่ากำหนด", "The flight is delayed.", "航班延误了。", "フライトが遅れています。", "항공편이 지연되고 있습니다.", "Le vol est retardé.", "Der Flug hat Verspätung.", "Рейс задерживается."], ["สัมภาระ", "กรุณาตรวจสอบเงื่อนไขสัมภาระกับสายการบินของคุณ", "Please check the baggage requirements with your airline.", "请向您的航空公司确认行李规定。", "手荷物の条件はご利用の航空会社にご確認ください。", "수하물 규정은 이용하시는 항공사에 확인해 주세요.", "Veuillez vérifier les conditions relatives aux bagages auprès de votre compagnie aérienne.", "Bitte erkundigen Sie sich bei Ihrer Fluggesellschaft nach den Gepäckbestimmungen.", "Пожалуйста, уточните правила провоза багажа у вашей авиакомпании."], ["ความปลอดภัย", "กรุณาปฏิบัติตามคำแนะนำของเจ้าหน้าที่รักษาความปลอดภัย", "Please follow the instructions of security staff.", "请遵循安检工作人员的指示。", "保安係員の指示に従ってください。", "보안 직원의 안내에 따라 주세요.", "Veuillez suivre les consignes du personnel de sécurité.", "Bitte befolgen Sie die Anweisungen des Sicherheitspersonals.", "Пожалуйста, следуйте указаниям сотрудников службы безопасности."], ["สัมภาระ", "คุณกำลังมองหาจุดรับสัมภาระใช่ไหม", "Are you looking for the baggage claim area?", "您在找行李提取区吗？", "手荷物受取所をお探しですか。", "수하물 찾는 곳을 찾고 계신가요?", "Cherchez-vous la zone de récupération des bagages ?", "Suchen Sie die Gepäckausgabe?", "Вы ищете зону выдачи багажа?"]].concat(P.filter(p=>['ทิศทาง','สัมภาระ','ฉุกเฉิน'].includes(p[0])||p[1]==='กรุณารอฟังประกาศเพิ่มเติม'));
+let unit='';
+const units={rail:{name:'สถานีรถไฟ · Railway Station',icon:'🚆',wine:'#9e1b1e',deep:'#681118'},air:{name:'ท่าอากาศยาน · Airport',icon:'✈️',wine:'#205a89',deep:'#123c60'}};
+const codes=['th','en','zh','ja','ko','fr','de','ru'];const $=id=>document.getElementById(id);let lang='en',mode='auto',direction='staff',category='ทั้งหมด',result=null,recognition=null,busy=false;const GAS_URL = 'https://script.google.com/macros/s/AKfycbxI3dnukTGf1cUs2t8WGDjt9gUMyqE3qE7stuNIDPYxx-fb19qv0yT-IL9JnPt8zNs-/exec';
+const demo=!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(GAS_URL);
+// Use simple text/plain POST to avoid a CORS preflight. No API key in the browser.
+async function api(action,args){
+ if(demo)throw new Error('ผู้ดูแลยังไม่ได้ตั้งค่า URL ของ Apps Script');
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),65000);let r;try{r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,args}),redirect:'follow',credentials:'omit',signal:controller.signal});}catch(e){throw new Error(e.name==='AbortError'?'Backend ตอบกลับไม่ทัน กรุณาตรวจสอบก่อนลองใหม่':'ติดต่อ Backend ไม่ได้ ตรวจสอบ URL สิทธิ์การเข้าถึง และ CORS');}finally{clearTimeout(timer);}
+ if(!r.ok)throw new Error('Backend HTTP '+r.status);
+ const o=await r.json();if(!o.ok)throw new Error(o.error||'Backend error');return o.data;
+}
+const google={script:{get run(){return rpc();}}};
+function rpc(){let yes=()=>{},no=()=>{};const chain={withSuccessHandler(f){yes=f;return chain;},withFailureHandler(f){no=f;return chain;}};for(const action of ['translateText','smartConversation','recordQuick'])chain[action]=(...args)=>api(action,args).then(yes).catch(no);return chain;}
+
+function option(v,t){const o=document.createElement('option');o.value=v;o.textContent=t;return o;}
+function status(msg,error=false){if(!$('dual').hidden){$('dualStatus').textContent=msg||''; $('dualStatus').style.color=error?'#a21c1e':'#174c77';}$('status').hidden=!msg;$('status').textContent=msg;$('status').classList.toggle('error',error);}
+function cancelMic(){if(recognition){const r=recognition;recognition=null;try{r.abort();}catch(e){}}}
+function hideResult(){result=null;$('result').hidden=true;$('full').hidden=true;if(window.speechSynthesis)window.speechSynthesis.cancel();}
+function updateDirection(){const a=$('direction');a.replaceChildren(option('staff','ไทย → '+L[lang].name),option('guest',L[lang].name+' → ไทย'));a.value=direction;$('guestLabel').textContent=L[lang].guest;$('guestHint').textContent=L[lang].name;$('source').lang=direction==='staff'?'th':L[lang].locale;}
+function setDirection(d,clear=true){if(d!==direction&&clear){$('source').value='';hideResult();}direction=d;updateDirection();}
+function setMode(m){cancelMic();mode=m;$('talk').hidden=m!=='talk';$('quick').hidden=m!=='quick';$('auto').hidden=m!=='auto';for(const [id,v] of [['autoTab','auto'],['talkTab','talk'],['quickTab','quick']]){$(id).classList.toggle('active',m===v);$(id).setAttribute('aria-pressed',String(m===v));}hideResult();status('');if(m==='quick')renderPhrases();renderFast();}
+function renderPhrases(){const list=unit==='air'?A:P;const groups=['ทั้งหมด',...new Set(list.map(p=>p[0]))];$('chips').replaceChildren();groups.forEach(g=>{const b=document.createElement('button');b.className='chip'+(g===category?' active':'');b.textContent=g;b.onclick=()=>{category=g;renderPhrases();};$('chips').append(b);});$('phrases').replaceChildren();list.filter(p=>category==='ทั้งหมด'||p[0]===category).forEach(p=>{const b=document.createElement('button');b.className='phrase';b.textContent=p[1];b.onclick=()=>{recordQuickFallback();showResult(p[1],p[codes.indexOf(lang)+1],'th',lang,false,'QUICK');status('');speak();if(!demo){google.script.run.withSuccessHandler(saved=>{if(!saved)status('เปิดประโยคแล้ว แต่บันทึกสถิติไม่สำเร็จ');}).withFailureHandler(()=>status('เปิดประโยคแล้ว แต่บันทึกสถิติไม่สำเร็จ')).recordQuick(lang,unit);}};$('phrases').append(b);});}
+function showResult(original,translation,src,dst,review,type){result={original,translation,src,dst,review,type};$('sourceLabel').textContent=L[src].name+' · Original';$('targetLabel').textContent=L[dst].name+' · Translation';$('original').textContent=original;$('output').textContent=translation||'ไม่สามารถแปลได้อย่างชัดเจน กรุณาระบุข้อความใหม่';$('warning').hidden=!review;$('resultHint').textContent=type==='AI'?'คำแปลโดย AI · ตรวจสอบหมายเลข เวลา สถานี และคำแนะนำด้านความปลอดภัยก่อนใช้':'ประโยคสำเร็จรูป · ตรวจสอบว่าตรงกับสถานการณ์จริง';['speak','copy','expand'].forEach(id=>$(id).disabled=review||!translation);$('result').hidden=false;if($('dual').hidden)requestAnimationFrame(()=>{if(!$('result').hidden)$('result').scrollIntoView({behavior:'smooth',block:'nearest'});});if(!$('dual').hidden){$('dualGuestText').textContent=src==='th'?translation:original;$('dualStaffText').textContent=src==='th'?original:translation;if(review){$('dualStaffText').textContent+='\n⚠ กรุณาตรวจสอบคำแปล';$('dualGuestText').textContent+='\n⚠ Translation needs review';}}}
+function loading(on){busy=on;$('loading').hidden=!on;for(const id of ['dualGuestMic','dualStaffMic','dualClose','dualReplay','fareSpeak','depSpeak'])$(id).disabled=on;['railUnit','airUnit','lang','direction','staffMic','guestMic','talkTab','quickTab','translate','clear','source','autoTab','autoMic','autoText','autoTranslate','newSession'].forEach(id=>$(id).disabled=on);dualButtons();}
+function translate(kind='text',started){
+  if(busy||!unit)return;
+  cancelMic();
+  const text=$('source').value.trim();
+  if(!text){status('กรุณาพูดหรือพิมพ์ข้อความก่อนแปล',true);return;}
+  const src=direction==='staff'?'th':lang,dst=direction==='staff'?lang:'th';
+  stopSpeech();
+  hideResult();
+  status('');
+  if(demo){status('กรุณาตั้งค่า URL Backend ก่อนใช้ AI',true);return;}
+  const timing=beginTiming(kind,started);
+  loading(true);
+  timing.sent=performance.now();
+  google.script.run.withSuccessHandler(o=>{
+    loading(false);
+    showResult(text,o.translation,src,dst,o.review,'AI');
+    finishTiming(timing,o.review?'review':'ok');
+    if(!o.review)speak(timing);
+    if(!o.saved)status('แปลแล้ว แต่บันทึกสถิติไม่สำเร็จ');
+  }).withFailureHandler(e=>{
+    loading(false);
+    finishTiming(timing,'error');
+    status(e.message||'แปลไม่สำเร็จ กรุณาลองอีกครั้ง',true);
+  }).translateText(text,src,dst,unit);
+}
+function mic(d){if(busy)return;cancelMic();setDirection(d);const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){status('เบราว์เซอร์นี้ไม่รองรับไมค์ในเว็บ กรุณาใช้ไมค์บนแป้นพิมพ์หรือพิมพ์ข้อความ',true);$('source').focus();return;}if(window.speechSynthesis)window.speechSynthesis.cancel();let r;try{r=new Recognition();recognition=r;r.lang=d==='staff'?'th-TH':L[lang].locale;r.continuous=false;r.interimResults=false;r.onstart=()=>{if(recognition===r)status('กำลังฟัง... / Listening…');};let speechEnded;r.onspeechend=()=>{speechEnded=performance.now();};r.onresult=e=>{if(recognition!==r)return;const t=Array.from(e.results).map(x=>x[0].transcript).join(' ');$('source').value=t.slice(0,700);hideResult();recognition=null;try{r.stop();}catch(e){}translate('audio',speechEnded);};r.onerror=()=>{if(recognition!==r)return;recognition=null;if(e.error==='no-speech')finishTiming(beginTiming('audio'),'retry');status('รับเสียงไม่ได้ กรุณาใช้ไมค์บนแป้นพิมพ์มือถือหรือพิมพ์ข้อความ',true);$('source').focus();};r.onend=()=>{if(recognition===r){recognition=null;if($('status').textContent.includes('Listening'))status('หยุดฟังแล้ว กรุณาลองใหม่หรือพิมพ์ข้อความ');}};r.start();}catch(e){recognition=null;status('เปิดไมโครโฟนไม่ได้ กรุณาใช้ไมค์บนแป้นพิมพ์หรือพิมพ์ข้อความ',true);$('source').focus();}}
+function oldSpeak(){if(!result||result.review||!result.translation)return;if(!window.speechSynthesis){status('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง',true);return;}const voices=speechSynthesis.getVoices(),locale=L[result.dst].locale,voice=voices.find(v=>v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().split('-')[0]===locale.toLowerCase().split('-')[0]);if(!voice){status('ไม่พบเสียงสำหรับภาษานี้ กรุณาเพิ่มภาษาที่อุปกรณ์หรือให้ผู้โดยสารอ่านข้อความ',true);return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(result.translation);u.lang=locale;u.voice=voice;u.rate=.9;u.onerror=()=>status('อ่านออกเสียงไม่ได้ กรุณาให้ผู้โดยสารอ่านข้อความ',true);speechSynthesis.speak(u);}
+async function copy(){if(!result||result.review)return;try{await navigator.clipboard.writeText(result.translation);status('คัดลอกคำแปลแล้ว');}catch(e){const range=document.createRange();range.selectNodeContents($('output'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status('เลือกข้อความแล้ว กรุณากดคัดลอกจากเมนูอุปกรณ์');}}
+function selectUnit(id){if(busy||!units[id])return;if(unit!==id)fallbackCandidate=null;cancelMic();unit=id;if($('timingPanel').open)renderTimings();category='ทั้งหมด';direction='staff';$('source').value='';hideResult();$('service').hidden=false;$('unitName').textContent=units[id].name;$('unitIcon').textContent=units[id].icon;document.documentElement.style.setProperty('--wine',units[id].wine);document.documentElement.style.setProperty('--deep',units[id].deep);$('railUnit').setAttribute('aria-pressed',String(id==='rail'));$('airUnit').setAttribute('aria-pressed',String(id==='air'));updateDirection();setMode('auto');updatePair();renderFast();if(demo)status('โหมดพรีวิว · ทดลองประโยคสำเร็จรูปได้');}
+$('railUnit').onclick=()=>selectUnit('rail');$('airUnit').onclick=()=>selectUnit('air');
+Object.keys(L).filter(x=>x!=='th').forEach(x=>$('lang').append(option(x,L[x].name)));$('lang').value=lang;updateDirection();$('lang').onchange=()=>{cancelMic();lang=$('lang').value;updatePair();$('source').value='';updateDirection();hideResult();status('');renderFast();};$('direction').onchange=()=>{cancelMic();setDirection($('direction').value);status('');};$('talkTab').onclick=()=>setMode('talk');$('quickTab').onclick=()=>setMode('quick');$('staffMic').onclick=()=>mic('staff');$('guestMic').onclick=()=>mic('guest');$('translate').onclick=()=>translate();$('clear').onclick=()=>{cancelMic();$('source').value='';hideResult();status('');$('source').focus();};$('source').oninput=()=>{cancelMic();hideResult();};$('speak').onclick=speak;$('fullSpeak').onclick=speak;$('copy').onclick=copy;$('expand').onclick=()=>{if(!result||result.review)return;$('fullLabel').textContent=L[result.dst].name;$('fullText').textContent=result.translation;$('full').hidden=false;$('closeFull').focus();};$('closeFull').onclick=()=>{$('full').hidden=true;$('expand').focus();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('full').hidden)$('closeFull').click();});if(window.speechSynthesis)speechSynthesis.getVoices();
+
+let activeUtterance=null, speechTimer=null, speaking=false, capture=null, opening=false;
+
+const timingKey='smartTalkTimingV1';
+let timings=[], fallbackCandidate=null, timingSaveTimer;
+try {
+  const stored=JSON.parse(localStorage.getItem(timingKey)||'[]');
+  if(Array.isArray(stored))timings=stored.slice(-250);
+}catch(e){}
+
+function saveTimings(){
+  clearTimeout(timingSaveTimer);
+  try{localStorage.setItem(timingKey,JSON.stringify(timings));}catch(e){}
+  if($('timingPanel').open)renderTimings();
+}
+
+function queueTimingSave(){
+  clearTimeout(timingSaveTimer);
+  timingSaveTimer=setTimeout(saveTimings,120);
+}
+
+function beginTiming(kind,started=performance.now()){
+  fallbackCandidate=null;
+  return {started,row:{kind,unit}};
+}
+
+function finishTiming(timing,outcome){
+  const {row,started}=timing;
+  row.outcome=outcome;
+  if(timing.sent!==undefined)row.requestMs=Math.round(performance.now()-timing.sent);
+  if(outcome==='ok'||outcome==='review')row.readyMs=Math.round(performance.now()-started);
+  if(outcome!=='ok')fallbackCandidate={row,until:performance.now()+120000};
+  timings.push(row);
+  if(timings.length>250)timings.shift();
+  queueTimingSave();
+}
+
+function recordQuickFallback(){
+  if(fallbackCandidate?.row.unit===unit&&performance.now()<=fallbackCandidate.until){
+    fallbackCandidate.row.quick=true;
+    fallbackCandidate=null;
+    queueTimingSave();
+  }
+}
+
+function timingPercentiles(rows,field){
+  const values=rows.map(row=>row[field]).filter(Number.isFinite).sort((a,b)=>a-b);
+  if(!values.length)return 'ยังไม่มีข้อมูล';
+  const middle=Math.floor(values.length/2);
+  const median=values.length%2?values[middle]:(values[middle-1]+values[middle])/2;
+  const p95=values[Math.ceil(values.length*.95)-1];
+  return 'มัธยฐาน '+(median/1000).toFixed(2)+' · P95 '+(p95/1000).toFixed(2)+' วินาที (n='+values.length+')';
+}
+
+function renderTimings(){
+  const report=$('timingReport');
+  report.replaceChildren();
+  for(const [kind,label] of [['audio','เสียง'],['text','ข้อความ']]){
+    const rows=timings.filter(row=>row.unit===unit&&row.kind===kind);
+    const heading=document.createElement('strong');
+    heading.textContent=label+' · '+rows.length+' ครั้ง';
+    report.append(heading);
+    const repeat=rows.filter(row=>row.outcome==='retry').length;
+    const quick=rows.filter(row=>row.quick).length;
+    const rate=count=>rows.length?count+'/'+rows.length+' ('+Math.round(count*100/rows.length)+'%)':'—';
+    for(const text of [
+      'ถึงคำแปลบนหน้าจอ · '+timingPercentiles(rows,'readyMs'),
+      'รอคำตอบจากระบบแปล · '+timingPercentiles(rows,'requestMs'),
+      'ถึงเริ่มอ่านอัตโนมัติ · '+timingPercentiles(rows,'speechMs'),
+      ...(kind==='audio'?['อ่านเสียงไม่ได้หรือจับภาษาไม่ได้ · '+rate(repeat)]:[]),
+      'เปิดประโยคด่วนภายใน 2 นาทีหลังแปลไม่สำเร็จหรือขึ้นให้ตรวจสอบ · '+rate(quick)
+    ]){
+      const line=document.createElement('p');
+      line.className='hint';
+      line.textContent=text;
+      report.append(line);
+    }
+  }
+}
+
+$('timingPanel').addEventListener('toggle',()=>{if($('timingPanel').open)renderTimings();});
+const updateVoices=()=>{speechVoices=window.speechSynthesis?.getVoices()||[];};
+let speechVoices=[];
+updateVoices();
+window.speechSynthesis?.addEventListener('voiceschanged',updateVoices);
+
+function updatePair(){ $('pair').textContent='ภาษาไทย ↔ '+L[lang].name; }
+function speechLock(on){speaking=on; $('autoMic').disabled=on||busy; $('autoTranslate').disabled=on||busy; $('micLabel').textContent=on?'กำลังอ่านคำแปล / Speaking…':'กดเพื่อพูด / Tap to speak';dualButtons();}
+function stopSpeech(){clearTimeout(speechTimer); activeUtterance=null;if(window.speechSynthesis)window.speechSynthesis.cancel();speechLock(false);}
+function speak(timing){if(!result||result.review||!result.translation)return;if(!window.speechSynthesis){status('อุปกรณ์ไม่รองรับเสียง กรุณาอ่านข้อความ',true);return;}if(capture||opening||busy)return;if(speaking){stopSpeech();status('หยุดอ่านแล้ว');return;}const u=new SpeechSynthesisUtterance(result.translation);u.lang=L[result.dst].locale;const localVoice=speechVoices.find(v=>v.localService&&v.lang.toLowerCase()===u.lang.toLowerCase());if(localVoice)u.voice=localVoice;u.rate=Number($('speed').value);u.volume=1;activeUtterance=u;speechLock(true);let started=false;const finish=(msg,err)=>{if(activeUtterance!==u)return;clearTimeout(speechTimer);activeUtterance=null;speechLock(false);status(msg,err);};u.onstart=()=>{if(activeUtterance!==u)return;started=true;if(timing?.row?.outcome==='ok'&&timing.row.speechMs===undefined){timing.row.speechMs=Math.round(performance.now()-timing.started);queueTimingSave();}status('กำลังอ่านออกเสียง...');};u.onend=()=>finish('',false);u.onerror=e=>finish('อ่านอัตโนมัติไม่ได้ กรุณากดอ่านออกเสียงอีกครั้ง ('+e.error+')',true);speechTimer=setTimeout(()=>{if(activeUtterance===u){finish(started?'เสียงอ่านหยุดหรือหมดเวลา กรุณากดอ่านซ้ำ':'กรุณากดปุ่มอ่านออกเสียงด้วยตนเอง',true);window.speechSynthesis.cancel();}},Math.max(10000, result.translation.length*250));try{window.speechSynthesis.speak(u);}catch(e){finish('กรุณากดอ่านออกเสียงอีกครั้ง',true);}}
+function autoRequest(input,timing=beginTiming(input.kind)){
+  if(busy||!unit||demo){status('กรุณาตั้งค่า URL Backend ก่อนใช้ AI',true);return;}
+  stopSpeech();
+  hideResult();
+  loading(true);
+  status('');
+  timing.sent=performance.now();
+  google.script.run.withSuccessHandler(o=>{
+    loading(false);
+    if(o.unknown){
+      finishTiming(timing,'retry');
+      status('ไม่สามารถระบุภาษาได้ กรุณาพูดใหม่หรือพิมพ์ข้อความ',true);
+      return;
+    }
+    if(o.src!=='th'){lang=o.src;$('lang').value=lang;updateDirection();updatePair();}
+    showResult(o.original,o.translation,o.src,o.dst,o.review,'AI');
+    finishTiming(timing,o.review?'review':'ok');
+    if(o.review){status('กรุณาตรวจสอบคำแปลก่อนใช้งาน',true);return;}
+    if(!o.saved)status('แปลแล้ว แต่บันทึกสถิติไม่สำเร็จ');
+    speak(timing);
+  }).withFailureHandler(e=>{
+    loading(false);
+    finishTiming(timing,'error');
+    status(e.message||'แปลไม่สำเร็จ',true);
+  }).smartConversation(input,lang,unit);
+}
+function waveData(chunks,rate){const total=chunks.reduce((n,a)=>n+a.length,0), step=rate/16000,n=Math.floor(total/step);const all=new Float32Array(total);let off=0;for(const a of chunks){all.set(a,off);off+=a.length;}const b=new ArrayBuffer(44+n*2),v=new DataView(b);const str=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const a=Math.floor(i*step),end=Math.min(total,Math.max(a+1,Math.floor((i+1)*step)));let sum=0;for(let j=a;j<end;j++)sum+=all[j];const x=Math.max(-1,Math.min(1,sum/(end-a)));v.setInt16(44+i*2,x<0?x*32768:x*32767,true);}const bytes=new Uint8Array(b);if(typeof bytes.toBase64==='function')return bytes.toBase64();let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw);}
+function captureLock(on){for(const id of ['railUnit','airUnit','lang','autoTab','talkTab','quickTab','autoTranslate','newSession','autoText'])$(id).disabled=on;}
+function stopCaptureHardware(c){if(c.stopped)return;c.stopped=true;clearInterval(c.timer);c.node.onaudioprocess=null;try{c.node.disconnect();c.source.disconnect();c.gain.disconnect();}catch(e){}c.stream.getTracks().forEach(t=>t.stop());c.ctx.close().catch(()=>{});}
+function endCapture(send){
+  const stoppedAt=performance.now(),c=capture;
+  if(!c)return;
+  capture=null;
+  stopCaptureHardware(c);
+  captureLock(false);
+  $('autoMic').textContent='🎙';
+  $('autoMic').style.background='';
+  $('autoMic').setAttribute('aria-label','กดเพื่อพูด');
+  $('micLabel').textContent='กดเพื่อพูด / Tap to speak';
+  dualButtons();
+  if(!send)return;
+  const timing=beginTiming('audio',stoppedAt);
+  if(!c.heard||!c.chunks.length){
+    finishTiming(timing,'retry');
+    status('ไม่พบเสียงพูดชัดเจน กรุณาลองใหม่หรือพิมพ์ข้อความ',true);
+    return;
+  }
+  try{
+    // Preserve the start and all pauses in speech. Keep 650 ms after the last audible block.
+    const tailBlocks=Math.ceil(.65*c.rate/c.chunks[0].length);
+    const chunks=c.chunks.slice(0,c.lastVoiceChunk+tailBlocks);
+    autoRequest({kind:'audio',data:waveData(chunks,c.rate)},timing);
+  }catch(e){
+    finishTiming(timing,'error');
+    status('ประมวลผลเสียงไม่ได้ กรุณาพิมพ์ข้อความ',true);
+  }
+}
+async function startCapture(){if(capture){endCapture(true);return;}if(opening||busy||speaking)return;if(!navigator.mediaDevices?.getUserMedia||!(window.AudioContext||window.webkitAudioContext)){status('ไมค์ในเว็บไม่รองรับ กรุณาพิมพ์หรือใช้ไมค์บนแป้นพิมพ์',true);return;}opening=true;captureLock(true);$('autoMic').disabled=true;let stream,ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});const source=ctx.createMediaStreamSource(stream),node=ctx.createScriptProcessor(4096,1,1),gain=ctx.createGain();gain.gain.value=0;source.connect(node);node.connect(gain);gain.connect(ctx.destination);const c={stream,ctx,source,node,gain,chunks:[],heard:false,start:Date.now(),lastVoiceChunk:0,rate:ctx.sampleRate,stopped:false};capture=c;node.onaudioprocess=e=>{if(capture!==c||c.stopped)return;const a=new Float32Array(e.inputBuffer.getChannelData(0));c.chunks.push(a);let rms=0;for(const x of a)rms+=x*x;if(Math.sqrt(rms/a.length)>.002){c.heard=true;c.lastVoiceChunk=c.chunks.length;}};c.timer=setInterval(()=>{const elapsed=Math.floor((Date.now()-c.start)/1000);if(elapsed>=50){stopCaptureHardware(c);$('micLabel').textContent='ครบ 50 วินาที · กดเพื่อแปล / Tap to translate';status('หยุดบันทึกแล้ว กรุณากดปุ่มเพื่อแปล');return;}$('micLabel').textContent='กำลังบันทึก '+elapsed+' วินาที · กดอีกครั้งเพื่อแปล';if(!$('dual').hidden)status('กำลังบันทึก / Recording '+elapsed+' s');},200);$('autoMic').textContent='■';$('autoMic').style.background='#DC2626';$('autoMic').setAttribute('aria-label','หยุดบันทึกและแปล');$('micLabel').textContent='กำลังบันทึก 0 วินาที · กดอีกครั้งเพื่อแปล';status('กำลังฟัง / Listening…');}catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close().catch(()=>{});captureLock(false);status('เปิดไมค์ไม่ได้ ('+e.name+') กรุณาใช้ไมค์บนแป้นพิมพ์ในช่องพิมพ์แทน',true);}finally{opening=false;$('autoMic').disabled=false;}}
+$('autoTab').onclick=()=>{stopSpeech();setMode('auto');updatePair();};$('autoMic').onclick=startCapture;$('autoTranslate').onclick=()=>{const t=$('autoText').value.trim();if(!t){status('กรุณาพูดหรือพิมพ์ข้อความ',true);return;}autoRequest({kind:'text',text:t});};$('newSession').onclick=()=>{fallbackCandidate=null;stopSpeech();lang='en';$('lang').value=lang;$('autoText').value='';updateDirection();updatePair();hideResult();status('เริ่มสนทนาใหม่แล้ว');};$('speak').onclick=speak;$('fullSpeak').onclick=speak;
+// Cancel playback before changing modes or service locations.
+for(const id of ['railUnit','airUnit','talkTab','quickTab','lang','direction','clear','staffMic','guestMic'])$(id).addEventListener(id==='lang'||id==='direction'?'change':'click',()=>{if(speaking)stopSpeech();},true);
+window.addEventListener('pagehide',()=>{if(capture)endCapture(false);stopSpeech();saveTimings();});
+
+const T={
+ rail:['กรุณารอที่ชานชาลา {n}','Please wait at Platform {n}.','请在{n}号站台等候。','{n}番ホームでお待ちください。','{n}번 승강장에서 기다려 주세요.','Veuillez attendre au quai {n}.','Bitte warten Sie am Bahnsteig {n}.','Пожалуйста, подождите на платформе {n}.'],
+ air:['กรุณาไปที่ประตูขึ้นเครื่อง {n}','Please proceed to Boarding Gate {n}.','请前往{n}号登机口。','{n}番搭乗口へお越しください。','{n}번 탑승구로 가 주세요.','Veuillez vous rendre à la porte {n}.','Bitte gehen Sie zu Gate {n}.','Пожалуйста, пройдите к выходу на посадку {n}.'],
+ delayRail:['รถไฟล่าช้า {n} นาที','The train is delayed by {n} minutes.','列车晚点{n}分钟。','列車は{n}分遅れています。','열차가 {n}분 지연됩니다.','Le train a {n} minutes de retard.','Der Zug hat {n} Minuten Verspätung.','Поезд задерживается на {n} мин.'],
+ delayAir:['เที่ยวบินล่าช้า {n} นาที','The flight is delayed by {n} minutes.','航班延误{n}分钟。','フライトは{n}分遅れています。','항공편이 {n}분 지연됩니다.','Le vol a {n} minutes de retard.','Der Flug hat {n} Minuten Verspätung.','Рейс задерживается на {n} мин.'],
+ fare:['ค่าโดยสาร {n} บาท','The fare is {n} Thai baht.','票价是{n}泰铢。','運賃は{n}タイバーツです。','요금은 {n}태국 바트입니다.','Le tarif est de {n} bahts thaïlandais.','Der Fahrpreis beträgt {n} Thai-Baht.','Стоимость билета — {n} тайских батов.'],
+ dep:['เวลาออก {n} น.','Departure time is {n}.','出发时间是{n}。','出発時刻は{n}です。','출발 시간은 {n}입니다.','L’heure de départ est {n}.','Die Abfahrtszeit ist {n}.','Время отправления — {n}.']};
+function fastSay(key,n){if(busy||capture||opening||!unit)return;recordQuickFallback();stopSpeech();cancelMic();const a=T[key],i=codes.indexOf(lang);showResult(a[0].replace('{n}',n),a[i].replace('{n}',n),'th',lang,false,'QUICK');status('');speak();if(!demo)api('recordQuick',[lang,unit]).catch(()=>{ /* speech remains available without logging */ });}
+function renderFast(){if(!unit)return;$('fast').replaceChildren();for(const [key,nums] of [[unit,[1,2,3]],[unit==='rail'?'delayRail':'delayAir',[10,15,30]]])for(const n of nums){const b=document.createElement('button');b.className='btn outline';b.textContent=(key===unit?(unit==='rail'?'ชานชาลา ':'ประตูขึ้นเครื่อง '):'ล่าช้า ')+n+(key===unit?'':' นาที');b.onclick=()=>fastSay(key,String(n));$('fast').append(b);}}
+$('fareSpeak').onclick=()=>{const raw=$('fare').value,n=Number(raw);if(!raw||!Number.isFinite(n)||n<0||n>999999){status('กรุณากรอกค่าโดยสารที่ถูกต้อง',true);return;}fastSay('fare',String(n));};
+$('depSpeak').onclick=()=>{const t=$('dep').value;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)){status('กรุณาระบุเวลาออก',true);return;}fastSay('dep',t);};
+$('dualOpen').onclick=()=>{if(busy||capture||opening)return;stopSpeech();setMode('auto');$('dualGuestText').textContent=L[lang].guest;$('dualStaffText').textContent='พนักงาน';$('dual').hidden=false;status('');};
+$('dualClose').onclick=()=>{if(opening)return;if(capture)endCapture(false);cancelMic();stopSpeech();$('dual').hidden=true;$('dualStatus').textContent='';};$('dualReplay').onclick=speak;let dualSide=null;
+function dualButtons(){const active=!!capture||opening;for(const side of ['staff','guest']){const b=$(side==='staff'?'dualStaffMic':'dualGuestMic');b.disabled=busy||speaking||opening||(active&&dualSide!==side);b.textContent=active&&dualSide===side?(opening?'…':side==='staff'?'■ หยุดและแปล':'■ Stop & translate'):(side==='staff'?'🎙 พูดภาษาไทย':'🎙 Speak');}$('dualClose').disabled=busy||opening;}
+async function dualCapture(side){if(busy||speaking||opening)return;if(capture&&dualSide!==side)return;dualSide=side;const pending=startCapture();dualButtons();await pending;dualButtons();}
+$('dualStaffMic').onclick=()=>dualCapture('staff');$('dualGuestMic').onclick=()=>dualCapture('guest');
+// Backend status is checked explicitly; quick phrases work independently.
+const check=document.createElement('button');check.className='btn outline';check.textContent='ตรวจสอบการเชื่อมต่อ AI';check.onclick=async()=>{try{const o=await api('ping',[]);status('เชื่อมต่อ Backend '+o.version+' สำเร็จ');}catch(e){status('เชื่อมต่อ Backend ไม่ได้: '+e.message,true);}};$('fastPanel').append(check);
+selectUnit('rail');
+
+// Sound readiness reminder: the browser cannot reliably detect the hardware mute switch.
+let soundTimer,soundSample=null;
+function stopSoundTest(){
+  clearTimeout(soundTimer);
+  if(soundSample){
+    soundSample.onend=null;
+    soundSample.onerror=null;
+    soundSample=null;
+    window.speechSynthesis.cancel();
+  }
+  $('soundTest').disabled=false;
+}
+function showSoundSetup(){if(busy||capture||opening)return;cancelMic();stopSpeech();$('soundSetup').hidden=false;$('soundFeedback').textContent='หากไม่ได้ยินเสียง ให้เปิดเสียงแล้วลองทดสอบอีกครั้ง';$('soundTest').focus();}
+$('soundTest').onclick=()=>{
+  stopSoundTest();
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+    $('soundFeedback').textContent='เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง';
+    return;
+  }
+  const sample=new SpeechSynthesisUtterance('ระบบพร้อมใช้งานค่ะ');
+  sample.lang='th-TH';
+  sample.rate=1;
+  sample.volume=1;
+  const thaiVoices=speechSynthesis.getVoices().filter(voice=>/^th(?:[-_]|$)/i.test(voice.lang));
+  const voice=thaiVoices.find(voice=>voice.localService)||thaiVoices[0];
+  if(voice)sample.voice=voice;
+  soundSample=sample;
+  $('soundTest').disabled=true;
+  $('soundFeedback').textContent='กำลังเล่นเสียงทดสอบ…';
+  const finish=(message,cancel=false)=>{
+    if(soundSample!==sample)return;
+    clearTimeout(soundTimer);
+    soundSample=null;
+    if(cancel)speechSynthesis.cancel();
+    $('soundTest').disabled=false;
+    $('soundFeedback').textContent=message;
+  };
+  const fail=()=>finish('เล่นเสียงพูดทดสอบไม่ได้ กรุณาตรวจสอบเสียงหรือเสียงอ่านภาษาไทยบนอุปกรณ์');
+  sample.onend=()=>finish('ได้ยินเสียงหรือไม่? หากไม่ได้ยิน ให้ปิดโหมดเงียบ เพิ่มเสียง แล้วลองอีกครั้ง');
+  sample.onerror=fail;
+  soundTimer=setTimeout(()=>finish('เสียงทดสอบหมดเวลา กรุณาลองอีกครั้ง',true),7000);
+  try{speechSynthesis.speak(sample);}catch(e){fail();}
+};
+$('soundReady').onclick=()=>{stopSoundTest();$('soundSetup').hidden=true;try{sessionStorage.setItem('smartTalkSoundReady','1');}catch(e){}$('soundOpen').focus();};
+$('soundOpen').onclick=showSoundSetup;
+window.addEventListener('pagehide',stopSoundTest);
+let soundReady=false;try{soundReady=sessionStorage.getItem('smartTalkSoundReady')==='1';}catch(e){}if(!soundReady)showSoundSetup();
+
+</script></body></html>
